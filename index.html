@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memories</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ===== MARQUEE TEXT ===== */
+        .marquee {
+            position: absolute;
+            top: 0px;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee h1 {
+            display: inline-block;
+            color: white;
+            font-size: clamp(18px, 4vw, 30px);
+            animation: scrollText 12s linear infinite;
+            padding-left: 100%;
+            font-family: "Romanesco", cursive;
+        }
+
+        @keyframes scrollText {
+            from {
+                transform: translateX(0%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* ===== 3D ROTATION ===== */
+        .banner {
+            margin-top: auto;
+            margin-bottom: auto;
+            position: relative;
+            width: 150px;
+            height: 200px;
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            animation: autoRun 20s linear infinite;
+        }
+
+        @keyframes autoRun {
+            from {
+                transform: perspective(1000px) rotateY(0deg);
+            }
+
+            to {
+                transform: perspective(1000px) rotateY(360deg);
+            }
+        }
+
+        .item {
+            position: absolute;
+            inset: 0;
+            transform:
+                rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)) translateZ(550px);
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid white;
+        }
+
+        /* ===== FIXED H2 POSITION ===== */
+        h2 {
+            position: absolute;
+            top: 32px;
+            /* below marquee */
+            color: white;
+            font-size: clamp(20px, 4vw, 32px);
+            font-family: "Romanesco", cursive;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="marquee">
+        <h1>Traveling — It Leaves You Speechless, Then Turns You Into a Storyteller...</h1>
+    </div>
+
+    <h2>...Memorable Pictures...</h2>
+
+    <div class="banner" style="--quantity: 16;">
+        <div class="item" style="--position: 1;"><img src="/images/picture1.jpeg"></div>
+        <div class="item" style="--position: 2;"><img src="/images/picture2.jpeg"></div>
+        <div class="item" style="--position: 3;"><img src="/images/picture3.jpeg"></div>
+        <div class="item" style="--position: 4;"><img src="/images/picture4.jpeg"></div>
+        <div class="item" style="--position: 5;"><img src="/images/picture5.jpeg"></div>
+        <div class="item" style="--position: 6;"><img src="/images/picture6.jpeg"></div>
+        <div class="item" style="--position: 7;"><img src="/images/picture7.jpeg"></div>
+        <div class="item" style="--position: 8;"><img src="/images/picture8.png"></div>
+        <div class="item" style="--position: 9;"><img src="/images/picture9.jpeg"></div>
+        <div class="item" style="--position: 10;"><img src="/images/picture10.jpeg"></div>
+        <div class="item" style="--position: 11;"><img src="/images/picture11.jpeg"></div>
+        <div class="item" style="--position: 12;"><img src="/images/picture12.jpeg"></div>
+        <div class="item" style="--position: 13;"><img src="/images/picture13.jpeg"></div>
+        <div class="item" style="--position: 14;"><img src="/images/picture14.jpeg"></div>
+        <div class="item" style="--position: 15;"><img src="/images/picture15.jpeg"></div>
+        <div class="item" style="--position: 16;"><img src="/images/picture16.jpeg"></div>
+    </div>
+
+</body>
+
+</html>
